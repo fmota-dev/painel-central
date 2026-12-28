@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícones temáticos do Android 13: só a forma vale, então vidro, lanternas e placa são vazados. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="21.5" android:translateY="38" android:scaleX="0.25" android:scaleY="0.25">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M34 98h34v20q0 5-5 5H40q-6 0-6-6zM192 98h34v19q0 6-6 6h-23q-5 0-5-5z" />
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="M130 8c-36 0-51 3-58 9L50 46h160l-22-29c-7-6-22-9-58-9zM130 14c-32 0-46 2-52 7L61.5 43q68.5-5.5 137 0l-16.500-22c-6-5-20-7-52-7z" />
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="M50 44C34 48 26 58 25 72l1 28q1 10 12 11h184q11-1 12-11l1-28c-1-14-9-24-25-28q-80-7-160 0zM28 60l42-9 10 24-52 4zM232 60l-42-9-10 24 52 4zM101,82h58v17h-58z" />
+    </group>
+</vector>

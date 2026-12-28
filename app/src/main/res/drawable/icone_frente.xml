@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O carro de costas em Dourado Poente, que o ícone mantém mesmo com outra cor escolhida no app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="21.5" android:translateY="38" android:scaleX="0.25" android:scaleY="0.25">
+        <path android:fillColor="#0B0D10"
+            android:pathData="M34 98h34v20q0 5-5 5H40q-6 0-6-6zM192 98h34v19q0 6-6 6h-23q-5 0-5-5z" />
+        <path android:fillColor="#BEAD89"
+            android:pathData="M130 8c-36 0-51 3-58 9L50 46h160l-22-29c-7-6-22-9-58-9z" />
+        <path android:fillColor="#D9C398"
+            android:pathData="M50 44C34 48 26 58 25 72l1 28q1 10 12 11h184q11-1 12-11l1-28c-1-14-9-24-25-28q-80-7-160 0z" />
+        <path android:fillColor="#C7B58F"
+            android:pathData="M62 47q68-6 136 0l-7 28H69z" />
+        <path android:fillColor="#958B70"
+            android:pathData="M80 72h100v5H80z" />
+        <path android:fillColor="#A5987A"
+            android:pathData="M26 100h208q-1 11-13 11H39q-12 0-13-11z" />
+        <path android:fillColor="#12181F"
+            android:pathData="M130 14c-32 0-46 2-52 7L61.5 43q68.5-5.5 137 0l-16.500-22c-6-5-20-7-52-7z" />
+        <path android:fillColor="#C8161D"
+            android:pathData="M28 60l42-9 10 24-52 4z" />
+        <path android:fillColor="#C8161D"
+            android:pathData="M232 60l-42-9-10 24 52 4z" />
+        <path android:fillColor="#FF6A5E"
+            android:pathData="M34 66l32-6 5 11-37 3zM226 66l-32-6-5 11 37 3z" />
+        <path android:fillColor="#F7F8F9"
+            android:pathData="M101,82h58v17h-58z" />
+    </group>
+</vector>

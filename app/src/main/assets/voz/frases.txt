@@ -1,0 +1,259 @@
+Radar.
+Em cem metros, radar.
+Em cento e cinquenta metros, radar.
+Em duzentos metros, radar.
+Em duzentos e cinquenta metros, radar.
+Em trezentos metros, radar.
+Em quatrocentos metros, radar.
+Em quinhentos metros, radar.
+Em seiscentos metros, radar.
+Radar de trinta.
+Em cem metros, radar de trinta.
+Em cento e cinquenta metros, radar de trinta.
+Em duzentos metros, radar de trinta.
+Em duzentos e cinquenta metros, radar de trinta.
+Em trezentos metros, radar de trinta.
+Em quatrocentos metros, radar de trinta.
+Em quinhentos metros, radar de trinta.
+Em seiscentos metros, radar de trinta.
+Radar de quarenta.
+Em cem metros, radar de quarenta.
+Em cento e cinquenta metros, radar de quarenta.
+Em duzentos metros, radar de quarenta.
+Em duzentos e cinquenta metros, radar de quarenta.
+Em trezentos metros, radar de quarenta.
+Em quatrocentos metros, radar de quarenta.
+Em quinhentos metros, radar de quarenta.
+Em seiscentos metros, radar de quarenta.
+Radar de cinquenta.
+Em cem metros, radar de cinquenta.
+Em cento e cinquenta metros, radar de cinquenta.
+Em duzentos metros, radar de cinquenta.
+Em duzentos e cinquenta metros, radar de cinquenta.
+Em trezentos metros, radar de cinquenta.
+Em quatrocentos metros, radar de cinquenta.
+Em quinhentos metros, radar de cinquenta.
+Em seiscentos metros, radar de cinquenta.
+Radar de sessenta.
+Em cem metros, radar de sessenta.
+Em cento e cinquenta metros, radar de sessenta.
+Em duzentos metros, radar de sessenta.
+Em duzentos e cinquenta metros, radar de sessenta.
+Em trezentos metros, radar de sessenta.
+Em quatrocentos metros, radar de sessenta.
+Em quinhentos metros, radar de sessenta.
+Em seiscentos metros, radar de sessenta.
+Radar de oitenta.
+Em cem metros, radar de oitenta.
+Em cento e cinquenta metros, radar de oitenta.
+Em duzentos metros, radar de oitenta.
+Em duzentos e cinquenta metros, radar de oitenta.
+Em trezentos metros, radar de oitenta.
+Em quatrocentos metros, radar de oitenta.
+Em quinhentos metros, radar de oitenta.
+Em seiscentos metros, radar de oitenta.
+Radar de cem.
+Em cem metros, radar de cem.
+Em cento e cinquenta metros, radar de cem.
+Em duzentos metros, radar de cem.
+Em duzentos e cinquenta metros, radar de cem.
+Em trezentos metros, radar de cem.
+Em quatrocentos metros, radar de cem.
+Em quinhentos metros, radar de cem.
+Em seiscentos metros, radar de cem.
+Radar de cento e dez.
+Em cem metros, radar de cento e dez.
+Em cento e cinquenta metros, radar de cento e dez.
+Em duzentos metros, radar de cento e dez.
+Em duzentos e cinquenta metros, radar de cento e dez.
+Em trezentos metros, radar de cento e dez.
+Em quatrocentos metros, radar de cento e dez.
+Em quinhentos metros, radar de cento e dez.
+Em seiscentos metros, radar de cento e dez.
+Siga em frente.
+Em cem metros, siga em frente.
+Em cento e cinquenta metros, siga em frente.
+Em duzentos metros, siga em frente.
+Em duzentos e cinquenta metros, siga em frente.
+Em trezentos metros, siga em frente.
+Em quatrocentos metros, siga em frente.
+Em quinhentos metros, siga em frente.
+Em seiscentos metros, siga em frente.
+Em oitocentos metros, siga em frente.
+Em um quilômetro, siga em frente.
+Vire à direita.
+Em cem metros, vire à direita.
+Em cento e cinquenta metros, vire à direita.
+Em duzentos metros, vire à direita.
+Em duzentos e cinquenta metros, vire à direita.
+Em trezentos metros, vire à direita.
+Em quatrocentos metros, vire à direita.
+Em quinhentos metros, vire à direita.
+Em seiscentos metros, vire à direita.
+Em oitocentos metros, vire à direita.
+Em um quilômetro, vire à direita.
+Vire à esquerda.
+Em cem metros, vire à esquerda.
+Em cento e cinquenta metros, vire à esquerda.
+Em duzentos metros, vire à esquerda.
+Em duzentos e cinquenta metros, vire à esquerda.
+Em trezentos metros, vire à esquerda.
+Em quatrocentos metros, vire à esquerda.
+Em quinhentos metros, vire à esquerda.
+Em seiscentos metros, vire à esquerda.
+Em oitocentos metros, vire à esquerda.
+Em um quilômetro, vire à esquerda.
+Mantenha-se à direita.
+Em cem metros, mantenha-se à direita.
+Em cento e cinquenta metros, mantenha-se à direita.
+Em duzentos metros, mantenha-se à direita.
+Em duzentos e cinquenta metros, mantenha-se à direita.
+Em trezentos metros, mantenha-se à direita.
+Em quatrocentos metros, mantenha-se à direita.
+Em quinhentos metros, mantenha-se à direita.
+Em seiscentos metros, mantenha-se à direita.
+Em oitocentos metros, mantenha-se à direita.
+Em um quilômetro, mantenha-se à direita.
+Mantenha-se à esquerda.
+Em cem metros, mantenha-se à esquerda.
+Em cento e cinquenta metros, mantenha-se à esquerda.
+Em duzentos metros, mantenha-se à esquerda.
+Em duzentos e cinquenta metros, mantenha-se à esquerda.
+Em trezentos metros, mantenha-se à esquerda.
+Em quatrocentos metros, mantenha-se à esquerda.
+Em quinhentos metros, mantenha-se à esquerda.
+Em seiscentos metros, mantenha-se à esquerda.
+Em oitocentos metros, mantenha-se à esquerda.
+Em um quilômetro, mantenha-se à esquerda.
+Faça o retorno.
+Em cem metros, faça o retorno.
+Em cento e cinquenta metros, faça o retorno.
+Em duzentos metros, faça o retorno.
+Em duzentos e cinquenta metros, faça o retorno.
+Em trezentos metros, faça o retorno.
+Em quatrocentos metros, faça o retorno.
+Em quinhentos metros, faça o retorno.
+Em seiscentos metros, faça o retorno.
+Em oitocentos metros, faça o retorno.
+Em um quilômetro, faça o retorno.
+Você chega à parada.
+Em cem metros, você chega à parada.
+Em cento e cinquenta metros, você chega à parada.
+Em duzentos metros, você chega à parada.
+Em duzentos e cinquenta metros, você chega à parada.
+Em trezentos metros, você chega à parada.
+Em quatrocentos metros, você chega à parada.
+Em quinhentos metros, você chega à parada.
+Em seiscentos metros, você chega à parada.
+Em oitocentos metros, você chega à parada.
+Em um quilômetro, você chega à parada.
+Você chega ao destino.
+Em cem metros, você chega ao destino.
+Em cento e cinquenta metros, você chega ao destino.
+Em duzentos metros, você chega ao destino.
+Em duzentos e cinquenta metros, você chega ao destino.
+Em trezentos metros, você chega ao destino.
+Em quatrocentos metros, você chega ao destino.
+Em quinhentos metros, você chega ao destino.
+Em seiscentos metros, você chega ao destino.
+Em oitocentos metros, você chega ao destino.
+Em um quilômetro, você chega ao destino.
+Entre na rotatória.
+Em cem metros, entre na rotatória.
+Em cento e cinquenta metros, entre na rotatória.
+Em duzentos metros, entre na rotatória.
+Em duzentos e cinquenta metros, entre na rotatória.
+Em trezentos metros, entre na rotatória.
+Em quatrocentos metros, entre na rotatória.
+Em quinhentos metros, entre na rotatória.
+Em seiscentos metros, entre na rotatória.
+Em oitocentos metros, entre na rotatória.
+Em um quilômetro, entre na rotatória.
+Na rotatória, pegue a primeira saída.
+Em cem metros, na rotatória, pegue a primeira saída.
+Em cento e cinquenta metros, na rotatória, pegue a primeira saída.
+Em duzentos metros, na rotatória, pegue a primeira saída.
+Em duzentos e cinquenta metros, na rotatória, pegue a primeira saída.
+Em trezentos metros, na rotatória, pegue a primeira saída.
+Em quatrocentos metros, na rotatória, pegue a primeira saída.
+Em quinhentos metros, na rotatória, pegue a primeira saída.
+Em seiscentos metros, na rotatória, pegue a primeira saída.
+Em oitocentos metros, na rotatória, pegue a primeira saída.
+Em um quilômetro, na rotatória, pegue a primeira saída.
+Na rotatória, pegue a segunda saída.
+Em cem metros, na rotatória, pegue a segunda saída.
+Em cento e cinquenta metros, na rotatória, pegue a segunda saída.
+Em duzentos metros, na rotatória, pegue a segunda saída.
+Em duzentos e cinquenta metros, na rotatória, pegue a segunda saída.
+Em trezentos metros, na rotatória, pegue a segunda saída.
+Em quatrocentos metros, na rotatória, pegue a segunda saída.
+Em quinhentos metros, na rotatória, pegue a segunda saída.
+Em seiscentos metros, na rotatória, pegue a segunda saída.
+Em oitocentos metros, na rotatória, pegue a segunda saída.
+Em um quilômetro, na rotatória, pegue a segunda saída.
+Na rotatória, pegue a terceira saída.
+Em cem metros, na rotatória, pegue a terceira saída.
+Em cento e cinquenta metros, na rotatória, pegue a terceira saída.
+Em duzentos metros, na rotatória, pegue a terceira saída.
+Em duzentos e cinquenta metros, na rotatória, pegue a terceira saída.
+Em trezentos metros, na rotatória, pegue a terceira saída.
+Em quatrocentos metros, na rotatória, pegue a terceira saída.
+Em quinhentos metros, na rotatória, pegue a terceira saída.
+Em seiscentos metros, na rotatória, pegue a terceira saída.
+Em oitocentos metros, na rotatória, pegue a terceira saída.
+Em um quilômetro, na rotatória, pegue a terceira saída.
+Na rotatória, pegue a quarta saída.
+Em cem metros, na rotatória, pegue a quarta saída.
+Em cento e cinquenta metros, na rotatória, pegue a quarta saída.
+Em duzentos metros, na rotatória, pegue a quarta saída.
+Em duzentos e cinquenta metros, na rotatória, pegue a quarta saída.
+Em trezentos metros, na rotatória, pegue a quarta saída.
+Em quatrocentos metros, na rotatória, pegue a quarta saída.
+Em quinhentos metros, na rotatória, pegue a quarta saída.
+Em seiscentos metros, na rotatória, pegue a quarta saída.
+Em oitocentos metros, na rotatória, pegue a quarta saída.
+Em um quilômetro, na rotatória, pegue a quarta saída.
+Na rotatória, pegue a quinta saída.
+Em cem metros, na rotatória, pegue a quinta saída.
+Em cento e cinquenta metros, na rotatória, pegue a quinta saída.
+Em duzentos metros, na rotatória, pegue a quinta saída.
+Em duzentos e cinquenta metros, na rotatória, pegue a quinta saída.
+Em trezentos metros, na rotatória, pegue a quinta saída.
+Em quatrocentos metros, na rotatória, pegue a quinta saída.
+Em quinhentos metros, na rotatória, pegue a quinta saída.
+Em seiscentos metros, na rotatória, pegue a quinta saída.
+Em oitocentos metros, na rotatória, pegue a quinta saída.
+Em um quilômetro, na rotatória, pegue a quinta saída.
+Na rotatória, pegue a sexta saída.
+Em cem metros, na rotatória, pegue a sexta saída.
+Em cento e cinquenta metros, na rotatória, pegue a sexta saída.
+Em duzentos metros, na rotatória, pegue a sexta saída.
+Em duzentos e cinquenta metros, na rotatória, pegue a sexta saída.
+Em trezentos metros, na rotatória, pegue a sexta saída.
+Em quatrocentos metros, na rotatória, pegue a sexta saída.
+Em quinhentos metros, na rotatória, pegue a sexta saída.
+Em seiscentos metros, na rotatória, pegue a sexta saída.
+Em oitocentos metros, na rotatória, pegue a sexta saída.
+Em um quilômetro, na rotatória, pegue a sexta saída.
+Vire à direita e depois à direita.
+Vire à direita e depois à esquerda.
+Vire à direita e depois mantenha-se à direita.
+Vire à direita e depois mantenha-se à esquerda.
+Vire à esquerda e depois à direita.
+Vire à esquerda e depois à esquerda.
+Vire à esquerda e depois mantenha-se à direita.
+Vire à esquerda e depois mantenha-se à esquerda.
+Mantenha-se à direita e depois vire à direita.
+Mantenha-se à direita e depois vire à esquerda.
+Mantenha-se à direita e depois mantenha-se à direita.
+Mantenha-se à direita e depois mantenha-se à esquerda.
+Mantenha-se à esquerda e depois vire à direita.
+Mantenha-se à esquerda e depois vire à esquerda.
+Mantenha-se à esquerda e depois mantenha-se à direita.
+Mantenha-se à esquerda e depois mantenha-se à esquerda.
+Faça o retorno e depois vire à direita.
+Faça o retorno e depois vire à esquerda.
+Faça o retorno e depois mantenha-se à direita.
+Faça o retorno e depois mantenha-se à esquerda.
+Você chegou ao destino.
+Você chegou à parada.

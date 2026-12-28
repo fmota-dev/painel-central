@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Gerar as imagens do giro</title>
+<p>Gerando</p>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module">
+// Aberta por ferramentas/carro/gerar-giro.py, que recebe cada imagem por PUT. `?so=0,9` faz só essas posições.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { criarCarro } from './carro.js?v=8';
+const L = 1824, A = 912, QUADROS = 72;
+const q = new URLSearchParams(location.search);
+const quais = q.get('so')?.split(',').map(Number) ?? Array.from({ length: QUADROS }, (_, i) => i);
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+r.setSize(L, A);
+r.setClearColor(0, 0);
+r.toneMapping = THREE.ACESFilmicToneMapping;
+const cena = new THREE.Scene();
+cena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+cena.environmentIntensity = 0.8;
+cena.environmentRotation.y = Number(q.get('luz') ?? 60) * Math.PI / 180;
+const camera = new THREE.PerspectiveCamera(26, L / A, 0.1, 60);
+const alto = 10 * Math.PI / 180, longe = 8;
+camera.position.set(0, 0.62 + Math.sin(alto) * longe, -Math.cos(alto) * longe);
+camera.lookAt(0, 0.62, 0);
+const sol = new THREE.DirectionalLight(0xffffff, 0.7); sol.position.set(2, 5, -2);
+const frente = new THREE.DirectionalLight(0xffffff, 1.5); frente.position.set(0.6, 0.8, 1); frente.target.position.set(0, 0, -5);
+camera.add(frente, frente.target);
+cena.add(sol, camera);
+const carro = await criarCarro();
+const palco = new THREE.Group();
+palco.add(carro); cena.add(palco);
+const c = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }), x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 20, 128, 128, 128);
+gr.addColorStop(0, 'rgba(0,0,0,.8)'); gr.addColorStop(.62, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+chao.rotation.x = -Math.PI / 2; chao.position.y = -0.04; palco.add(chao);
+
+const malhas = [], v = new THREE.Vector3(), nuvem = [];
+carro.traverseVisible((o) => { if (o.isMesh) malhas.push(o); });
+carro.updateMatrixWorld(true);
+for (const m of malhas) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i += 7) nuvem.push(v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).clone()); }
+const ehPintura = (m) => m.userData.pintura === true || m === carro.pintura;
+const pinturas = [...new Set(malhas.map((m) => m.material).flat().filter(ehPintura))];
+const oculto = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+const nada = new THREE.MeshBasicMaterial({ visible: false });
+// Adesivo: só a parte desenhada tapa a lataria.
+const recorte = (u) => new THREE.MeshBasicMaterial({ colorWrite: false, map: u.map, alphaTest: 0.35 });
+const aceso = new THREE.MeshBasicMaterial({ color: 0xff4436, toneMapped: false });
+
+// Metade do tamanho: a redução alisa as bordas.
+const menor = Object.assign(document.createElement('canvas'), { width: L / 2, height: A / 2 }), folha = menor.getContext('2d');
+folha.imageSmoothingQuality = 'high';
+const desenhar = () => r.render(cena, camera);
+const mandar = async (nome, desenho = desenhar) => {
+  desenho();
+  folha.clearRect(0, 0, L / 2, A / 2);
+  folha.drawImage(r.domElement, 0, 0, L / 2, A / 2);
+  const b = await new Promise((ok) => { menor.toBlob(ok, 'image/png'); });
+  await fetch('/quadro/' + nome, { method: 'PUT', body: b });
+};
+/** Só as peças que passam em [quais] pintam. As outras vêm antes, invisíveis, só para tapar o que está atrás delas. */
+const so = (passa, troca) => () => {
+  const antes = malhas.map((m) => m.material);
+  const trocar = (f) => malhas.forEach((m, i) => { m.material = Array.isArray(antes[i]) ? antes[i].map(f) : f(antes[i]); });
+  chao.visible = false;
+  trocar((u) => (u.transparent && u.map ? recorte(u) : oculto));
+  desenhar();
+  r.autoClear = false;
+  trocar((u) => (passa(u) ? troca ?? u : nada));
+  desenhar();
+  r.autoClear = true;
+  chao.visible = true;
+  malhas.forEach((m, i) => { m.material = antes[i]; });
+};
+const cor = (valor) => pinturas.forEach((p) => p.color.set(valor));
+const ouro = pinturas[0].color.getHex();
+const medida = {};
+for (const n of quais) {
+  palco.rotation.y = (n * 5 * Math.PI) / 180;
+  palco.updateMatrixWorld(true);
+  carro.desfazerGiro.copy(palco.matrixWorld).invert();
+  camera.clearViewOffset(); camera.zoom = 1; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  let e = 9, d = -9, b = 9, t = -9;
+  for (const p of nuvem) { v.copy(p).applyMatrix4(palco.matrixWorld).project(camera); e = Math.min(e, v.x); d = Math.max(d, v.x); b = Math.min(b, v.y); t = Math.max(t, v.y); }
+  // Cabe na caixa de 2 por 1: de costas a altura manda, de lado a largura. A base das rodas fica sempre na mesma linha.
+  const escala = Math.min(1.86 / (t - b), 1.76 / (d - e));
+  camera.zoom = escala;
+  const dx = ((e + d) / 2) * escala, dy = b * escala + 0.92;
+  camera.setViewOffset(L, A, (dx * L) / 2, (-dy * A) / 2, L, A);
+  camera.updateProjectionMatrix();
+  const nome = String(n).padStart(2, '0');
+  cor(ouro); if (n % 9 === 0) await mandar(nome + '-ouro');
+  cor(0x6f6f6f); await mandar(nome + '-carro');
+  cor(0xffffff); await mandar(nome + '-claro', so(ehPintura));
+  cor(0); await mandar(nome + '-escuro', so(ehPintura));
+  if (n === 0) {
+    await mandar('freio', so((m) => m === carro.lanterna, aceso));
+    medida.lanternas = [-0.66, 0.66].map((lx) => { v.set(lx, 0.76, -2.05).applyMatrix4(palco.matrixWorld).project(camera); return [(v.x + 1) / 2, (1 - v.y) / 2]; });
+  }
+}
+await fetch('/fim', { method: 'PUT', body: JSON.stringify(medida) });
+document.querySelector('p').textContent = 'Pronto';
+window.pronto = true;
+</script>
+</html>

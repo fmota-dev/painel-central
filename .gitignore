@@ -1,0 +1,22 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.keystore
+*.jks
+.idea/
+.vs/
+
+# Baixado pelo build (ver app/build.gradle.kts)
+app/libs/
+
+# Mapa, rotas e voz do GPS, que cada um gera (docs/GPS.md)
+dados-gps/
+
+# Modelo 3D do carro, baixado à parte (ferramentas/carro/LEIAME.md)
+ferramentas/carro/modelo/*.glb
+# Registros trazidos do celular: têm dados pessoais
+conexao*.txt
+registro*.txt
+*.log

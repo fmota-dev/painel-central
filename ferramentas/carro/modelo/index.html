@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civic em 360 graus</title>
+<style>
+  html,body{margin:0;height:100%;background:#8f9296;overflow:hidden;font:600 18px system-ui}
+  p{position:fixed;left:20px;top:14px;margin:0;color:#14171a}
+  canvas{touch-action:none;cursor:grab;display:block}
+</style>
+<p>Carregando o carro</p>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { criarCarro } from './carro.js?v=8';
+const q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ antialias: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.toneMapping = THREE.ACESFilmicToneMapping;
+r.shadowMap.enabled = true;
+document.body.append(r.domElement);
+const cena = new THREE.Scene();
+cena.background = new THREE.Color(0x8f9296);
+cena.environmentIntensity = 0.8;
+cena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight(0xffffff, 0.7);
+sol.position.set(-2, 5, -2);
+cena.add(sol);
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+// 0 é a traseira, como na tela inicial.
+const lado = (Number(q.get('lado') ?? 0) + 180) * Math.PI / 180, alto = Number(q.get('alto') ?? 14) * Math.PI / 180, longe = Number(q.get('longe') ?? 9);
+// Acompanha quem olha, para nenhum lado ficar escuro.
+const frente = new THREE.DirectionalLight(0xffffff, 1.5); frente.position.set(0.6, 0.8, 1); camera.add(frente, frente.target); frente.target.position.set(0, 0, -5); cena.add(camera);
+const alvo = new THREE.Vector3(0, Number(q.get('mira') ?? 0.62), Number(q.get('fundo') ?? 0));
+camera.position.set(Math.sin(lado) * Math.cos(alto) * longe, 0.62 + Math.sin(alto) * longe, Math.cos(lado) * Math.cos(alto) * longe);
+const giro = new OrbitControls(camera, r.domElement);
+giro.target.copy(alvo); giro.enablePan = false; giro.minDistance = 2.5; giro.maxDistance = 14; giro.maxPolarAngle = Math.PI / 2 - 0.02;
+const ajustar = () => { r.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+addEventListener('resize', ajustar); ajustar();
+r.setAnimationLoop(() => { giro.update(); r.render(cena, camera); });
+const carro = await criarCarro();
+cena.add(carro);
+// Sombra de contato, macia.
+const c = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }), x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 20, 128, 128, 128);
+gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(.55, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 5.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+chao.rotation.x = -Math.PI / 2; chao.position.y = -0.04; cena.add(chao);
+document.querySelector('p').textContent = 'Arraste para girar';
+window.pronto = true;
+</script>
+</html>

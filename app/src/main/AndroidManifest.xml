@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.usb.accessory" android:required="true" />
+
+    <!-- Só o necessário para capturar a tela e mostrar o botão de voltar; internet só para o diagnóstico ao vivo; localização só para a velocidade e o GPS. Sem SMS ou acessibilidade. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- A rota continua com outro app na frente. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Falar o destino do GPS; o Android só o liga enquanto a tela diz "Fale o lugar". -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Vem com o mapa, para saber se há internet; o Wi-Fi não interessa a ninguém aqui. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+    <!-- Só o PC concede as três, por adb: medem o toque da central e põem os apps na parte da tela que ela mostra. Sem elas tudo funciona, com faixas. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.DUMP" tools:ignore="ProtectedPermissions" />
+    <!-- Também só o PC dá: mostrar, atender e desligar as chamadas do telefone pela central. -->
+    <uses-permission android:name="android.permission.MANAGE_ONGOING_CALLS" tools:ignore="ProtectedPermissions" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- O Android só mostra a este app os que estiverem listados aqui. -->
+    <queries>
+        <package android:name="com.waze" />
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.google.android.apps.youtube.music" />
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="content" android:mimeType="vnd.android.cursor.dir/calls" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/icone"
+        android:label="@string/nome_app"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".TelaPainel"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|touchscreen|uiMode"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED"
+                android:resource="@xml/central" />
+        </activity>
+
+        <!-- O painel dentro da tela virtual. -->
+        <activity
+            android:name=".TelaCentral"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|touchscreen|uiMode"
+            android:enableOnBackInvokedCallback="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="br.painelcentral.central"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
+
+        <!-- Encerra o app preso no USB e o abre de novo; por isso vive em outro processo. -->
+        <activity
+            android:name=".TelaReinicio"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:process=":reinicio"
+            android:screenOrientation="landscape"
+            android:taskAffinity="br.painelcentral.reinicio"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
+
+        <!-- Por aqui o ajudante ligado pelo PC se apresenta; DUMP, entre os apps e o adb, só o adb e este app têm. -->
+        <provider
+            android:name=".PortaAjudante"
+            android:authorities="br.painelcentral.ajudante"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <!-- Só o alarme do próprio app o chama: desliga a depuração depois que o cabo sai. -->
+        <receiver
+            android:name=".AlarmeDepuracao"
+            android:exported="false" />
+
+        <service
+            android:name=".ServicoEspelho"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|connectedDevice" />
+
+        <!-- Só durante a rota do GPS: mantém a localização com outro app na frente. -->
+        <service
+            android:name=".ServicoGps"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <!-- Só o Android o liga, e só durante uma chamada. -->
+        <service
+            android:name=".ServicoLigacao"
+            android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.InCallService" />
+            </intent-filter>
+        </service>
+
+        <!-- Dá nome e capa da música. Por causa dele, o Play Protect só aceita a instalação pelo cabo. -->
+        <service
+            android:name=".AcessoMusica"
+            android:exported="false"
+            android:label="@string/nome_app"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <!-- Nenhum tipo de notificação chega ao app: o acesso serve só para achar a música. -->
+            <meta-data
+                android:name="android.service.notification.disabled_filter_types"
+                android:value="conversations|alerting|ongoing|silent" />
+        </service>
+
+        <!-- Separado do da música: desligado até a pessoa pedir nos Ajustes. Só as mensagens do WhatsApp contam. -->
+        <service
+            android:name=".LeitorMensagens"
+            android:exported="false"
+            android:label="@string/leitor_mensagens"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.notification.disabled_filter_types"
+                android:value="ongoing" />
+        </service>
+    </application>
+</manifest>

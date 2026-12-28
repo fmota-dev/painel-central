@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roda do Civic</title>
+<style>
+  html,body{margin:0;height:100%;background:#8f9296;overflow:hidden;font:600 18px system-ui}
+  p{position:fixed;left:20px;top:14px;margin:0;color:#14171a}
+  canvas{touch-action:none;cursor:grab;display:block}
+</style>
+<p>Arraste para girar</p>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { criarRoda } from './roda.js?v=8';
+const r = new THREE.WebGLRenderer({ antialias: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.append(r.domElement);
+const cena = new THREE.Scene();
+cena.background = new THREE.Color(0x8f9296);
+cena.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight(0xffffff, 2.2);
+sol.position.set(-1, 2, 2);
+cena.add(sol, criarRoda());
+const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 20);
+const lado = Number(new URLSearchParams(location.search).get('lado') ?? 35) * Math.PI / 180;
+camera.position.set(Math.sin(lado) * 1.7, 0.35, Math.cos(lado) * 1.7);
+const giro = new OrbitControls(camera, r.domElement);
+giro.enablePan = false; giro.minDistance = 0.35; giro.maxDistance = 3;
+const ajustar = () => { r.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+addEventListener('resize', ajustar); ajustar();
+r.setAnimationLoop(() => { giro.update(); r.render(cena, camera); });
+window.pronto = true;
+</script>
+</html>
